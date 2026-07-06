@@ -1,0 +1,21 @@
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.pytest_cache/
+.venv/
+venv/
+ENV/
+
+# Docker files
+.docker/
+docker-compose.override.yml
+
+# Environment variables (Sensitive Data)
+.env
+.env.*
+
+# OS files
+.DS_Store
+Thumbs.db

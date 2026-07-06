@@ -1,0 +1,45 @@
+services:
+  # 1. Website (PHP Frontend)
+  # 1. Website (PHP Frontend)
+  web:
+    build: .
+    ports:
+      - "8888:80"
+    volumes:
+      - ./frontend:/var/www/html/
+    depends_on:
+      - db
+
+  # 2. Database (MySQL)
+  db:
+    image: mysql:8.0
+    ports:
+      - "3307:3306"
+    environment:
+      - MYSQL_ROOT_PASSWORD=secretpassword
+      - MYSQL_DATABASE=FoodDeliveryDB
+    volumes:
+      - ./db_backup:/docker-entrypoint-initdb.d
+
+  # 3. phpMyAdmin
+  phpmyadmin:
+    image: phpmyadmin/phpmyadmin
+    ports:
+      - "8081:80"
+    environment:
+      - PMA_HOST=db
+      - PMA_USER=root
+      - PMA_PASSWORD=secretpassword
+      - PMA_DB=FoodDeliveryDB
+    depends_on:
+      - db
+
+  # 4. FastAPI Backend (Python)
+  api:
+    build: ./backend
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./backend:/app
+    depends_on:
+      - db
